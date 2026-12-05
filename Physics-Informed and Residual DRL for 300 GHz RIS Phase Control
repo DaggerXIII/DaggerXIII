@@ -1,0 +1,63 @@
+# Physics-Informed and Residual DRL for 300 GHz RIS Phase Control
+
+This project studies reconfigurable intelligent surface (RIS) phase control
+for a simulated 300 GHz terahertz communication link. It compares
+physics-informed and residual proximal policy optimization (PPO) controllers
+with analytical and direct-learning baselines.
+
+## Research question
+
+Can a physics-informed controller reduce the learning problem and improve
+RIS phase control when propagation is near-field, RIS elements are faulty,
+or angle estimates are noisy?
+
+## System modeled
+
+- 300 GHz carrier frequency and 10 GHz bandwidth
+- 8-antenna base station and a 16-element RIS
+- Single-user, narrowband, line-of-sight downlink
+- Far-field and impaired near-field configurations
+- Near-field case includes two stuck RIS elements and noisy angle estimates
+
+## Methods
+
+The far-field physics-informed policy learns a single phase-slope parameter
+based on a closed-form phase profile. Residual PPO controllers start from
+that profile and learn phase corrections. The study compares them with
+direct-phase policies and analytical baselines.
+
+## Selected simulation results
+
+- **Far field:** The 1D physics-informed PPO policy achieved
+  `4.137 ± 0.834 Gbps` across five training seeds, or
+  `84.3 ± 17.0%` of the 4.906 Gbps genie rate.
+- **2-bit phase quantization:** The policy retained
+  `86.18 ± 0.94%` of its continuous-rate performance.
+- **Impaired near field, 1° angle noise:** The 18-dimensional residual
+  controller achieved `19.573 Gbps`, 20.8% above the closed-form baseline
+  in the reported ten-seed evaluation.
+- **Inference latency:** Learned controllers ran in approximately
+  `0.11–0.12 ms` per step in the reported setup, compared with `4.80 ms`
+  for iterative alternating optimization.
+
+These results apply to the simulated configurations evaluated in the paper;
+they do not establish real-world hardware performance.
+
+## Limitations
+
+The evaluation uses a 16-element uniform linear RIS in a single-user,
+narrowband, line-of-sight simulation. It covers a limited set of geometries
+and fault patterns. Results vary with training seeds and angle-estimation
+error. When exact geometry and faulty-element locations are available, the
+paper's fault-aware analytical controller performs better than the learned
+controllers in the tested setting.
+
+## Reproducibility
+
+Code and seed information are associated with this study. See the paper and
+the repository contents for the exact simulation setup, training parameters,
+and evaluation protocol.
+
+## Citation
+
+Add the paper's final citation here once its publication details are confirmed.
